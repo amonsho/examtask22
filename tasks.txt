@@ -1,0 +1,49 @@
+SQL Tasks:
+
+
+SELECT * FROM Patient
+
+SELECT * FROM Doctor
+WHERE specialization LIKE '%Терапевт%'
+
+SELECT * FROM Medicine
+
+SELECT p.fullname, m.diagnosis FROM Patient p
+JOIN MedicalCard m ON p.id = m.patient_id
+
+SELECT p.fullname, d.fullname FROM Appointment a
+JOIN Patient p ON p.id = a.patient_id
+JOIN Doctor d ON a.doctor_id = d.id
+
+SELECT p.fullname, COUNT(a.id) AS appointment_count FROM Appointment a
+JOIN Patient p ON p.id = a.patient_id
+GROUP BY p.id, p.fullname
+HAVING COUNT(a.id) > 1;
+
+SELECT p.fullname AS patient_name, m.name AS medicin_name FROM patient_medicine pm
+JOIN Patient p ON pm.patient_id = p.id
+JOIN Medicine m ON pm.medicine_id = m.id;
+
+SELECT p.fullname FROM patient_medicine pm
+JOIN Patient p ON pm.patient_id = p.id
+JOIN Medicine m ON pm.medicine_id = m.id
+WHERE m.name = 'Амоксициллин';
+
+SELECT m.name AS medicine_name, COUNT(pm.patient_id) AS patient_cnt FROM Medicine m
+JOIN patient_medicine pm ON m.id = pm.medicine_id
+GROUP BY m.id, m.name;
+
+SELECT p.fullname FROM Patient p
+JOIN MedicalCard mc ON mc.patient_id = p.id
+WHERE mc.diagnosis = 'Диабет';
+
+SELECT p.fullname FROM patient_medicine pm
+JOIN Patient p ON pm.patient_id = p.id
+WHERE (pm.end_date - pm.start_date) > 20;
+
+SELECT p.fullname, COUNT(pm.medicine_id) AS medicin_count FROM patient_medicine pm
+JOIN Patient p ON pm.patient_id = p.id
+GROUP BY p.id, p.fullname
+ORDER BY medicin_count DESC
+LIMIT 1;
+
